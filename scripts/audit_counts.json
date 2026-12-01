@@ -1,0 +1,14 @@
+{
+  "exact_polynomial_cells": 325,
+  "exact_binomial_evaluations_at_cell_points": 975,
+  "exact_weight_vectors": 1287,
+  "exact_weight_parameter_checks": 7355,
+  "continuous_minimax_LPs": 8,
+  "exact_weighted_graphs": 4005,
+  "exact_rectangle_distributions": 360,
+  "fresh_four_vertex_graphs": 30,
+  "randomized_mixture_LPs": 5,
+  "dependent_grid_exact_integrations": 1219,
+  "adaptive_weight_conditional_laws": 42,
+  "exact_empirical_rectangle_cover_checks": 16038
+}

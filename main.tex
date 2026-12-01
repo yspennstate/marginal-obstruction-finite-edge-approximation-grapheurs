@@ -1,0 +1,487 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,graphicx,caption,placeins,microtype,xurl}
+\usepackage[hidelinks]{hyperref}
+
+\captionsetup{font=small,labelfont=bf,labelsep=period,skip=7pt}
+\setlength{\emergencystretch}{1.5em}
+
+\hypersetup{
+  pdftitle={A marginal obstruction to finite-edge approximation of grapheurs},
+  pdfauthor={Yitzchak Shmalo},
+  pdfsubject={Exact binomial approximation errors and optimal exponent for grapheurs}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Pp}{\mathbb{P}}
+\newcommand{\la}{\lambda}
+\newcommand{\M}{\mathsf{M}}
+\newcommand{\Nlaw}{\mathsf{N}}
+\newcommand{\cG}{\mathcal{G}}
+\DeclareMathOperator{\Bin}{Bin}
+
+\title{A marginal obstruction to finite-edge approximation of grapheurs}
+\author{Yitzchak Shmalo}
+\address{Einstein Institute of Mathematics, The Hebrew University of Jerusalem, Jerusalem, Israel}
+\email{yspennstate@gmail.com}
+\subjclass[2020]{60G57, 05C80, 62G05}
+\keywords{grapheurs, graph limits, random quotients, finite-edge approximation, binomial mean absolute deviation}
+
+\begin{document}
+
+\begin{abstract}
+Levin and Chandrasekaran proved that every grapheur can be approximated by a finite weighted graph with at most $n$ nonzero edges at rate $O(n^{-1/2})$ in the random-quotient coupling metric, asking whether the exponent $1/2$ is optimal.
+We show that the exponent $1/2$ cannot be improved: any random probability measure on the unit square with deterministic uniform first marginal incurs an error of at least $c_n$, the maximum over $p \in [0,1]$ of the mean absolute deviation of a normalized binomial variable $\operatorname{Bin}(n,p)/n$ from $p$.
+Both product Lebesgue measure and diagonal Lebesgue measure attain exact error $c_n$, which we evaluate in closed form and show is asymptotic to $(2\pi n)^{-1/2}$, bounded between $1/(2\sqrt{3n-2})$ and $1/(2\sqrt{n})$.
+A self-contained chaining proof also yields the matching upper bound $48/\sqrt{n}$ over all grapheurs, settling the optimal uniform rate as $\Theta(n^{-1/2})$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+The theory of dense graph limits developed by Lov\'asz~\cite{Lovasz2012} represents limiting graph structures by measurable kernels (graphons) up to measure-preserving relabelling.
+To encompass general weighted directed graphs with hubs, sparse components, and diagonal loops on a unified footing, Levin and Chandrasekaran~\cite{LC2026} introduced \emph{grapheurs} via random quotients.
+In this framework, a finite directed weighted graph $G = (G_{ij})$ has nonnegative entries (allowing self-loops and arbitrarily many isolated vertices) normalized to total weight $\sum_{i,j} G_{ij} = 1$, and its associated random probability measure on $[0,1]^2$ is
+\[
+\M_G = \sum_{i,j} G_{ij}\,\delta_{(U_i, U_j)},
+\]
+where the vertex labels $U_1, U_2, \dots$ are independent and uniformly distributed on $[0,1]$.
+A \emph{grapheur} is an extremal law of a random probability measure on $[0,1]^2$ invariant under simultaneous measure-preserving bijections of both coordinates.
+
+Distances between laws of random probability measures $\M$ and $\Nlaw$ on $[0,1]^2$ are measured by the coupling metric
+\begin{equation}\label{eq:metric}
+d(\M, \Nlaw)
+= \inf_{(\M', \Nlaw')} \sup_{S, T \text{ intervals}} \E\bigl|\M'(S \times T) - \Nlaw'(S \times T)\bigr|,
+\end{equation}
+where the infimum ranges over all couplings $(\M', \Nlaw')$ with the prescribed marginal laws and $S, T \subseteq [0,1]$ range over intervals (including $[0,1]$ itself).
+Write $e(G) = \#\{(i,j) : G_{ij} > 0\}$ for the number of positive directed entries of $G$, and for each integer $n \ge 1$ define
+\[
+\cG_n = \{G : e(G) \le n\}, \qquad
+a_n(\M) = \inf_{G \in \cG_n} d(\M, \M_G), \qquad
+R_n = \sup_{\M \text{ a grapheur}} a_n(\M).
+\]
+Identify any deterministic probability measure on $[0,1]^2$ with the Dirac law placing probability $1$ on that single measure.
+Let $\la$ denote Lebesgue measure on $[0,1]$, let $\la^2 = \la \otimes \la$ denote product Lebesgue measure on $[0,1]^2$, and let $\la_D$ denote diagonal Lebesgue measure (the pushforward of $\la$ under $x \mapsto (x, x)$, so $\la_D(S \times T) = \la(S \cap T)$).
+
+Levin and Chandrasekaran~\cite{LC2026} (Theorems~1.7 and~4.3) established an upper bound
+\begin{equation}\label{eq:prior}
+R_n \le \frac{174}{\sqrt{n}}
+\end{equation}
+for all $n \ge 1$ (even for the stronger metric with expectation outside the supremum), and asked in Section~6 of~\cite{LC2026}—and again in Section~5.6 (page~218) of Levin's thesis~\cite{LevinThesis2026}—whether the approximation exponent $1/2$ is optimal.
+During our examination of~\eqref{eq:prior}, we noted an $L^1$-to-$L^2$ covering-radius discrepancy in the displayed proof of Lemma~4.5 of~\cite{LC2026}; Appendix~\ref{app:upper} supplies a self-contained empirical-prefix chaining proof of $R_n < 48/\sqrt{n}$, which in particular secures~\eqref{eq:prior} independently.
+
+Our main contribution is to settle the optimal uniform approximation exponent by showing that a deterministic uniform first marginal already forces a binomial fluctuation of exact order $n^{-1/2}$.
+For each integer $n \ge 1$ and $p \in [0,1]$, let
+\[
+f_n(p) = \E\left|\frac{\Bin(n,p)}{n} - p\right|, \qquad
+c_n = \max_{p \in [0,1]} f_n(p).
+\]
+
+\begin{theorem}\label{thm:main}
+For every integer $n \ge 1$,
+\begin{equation}\label{eq:exact}
+a_n(\la^2) = a_n(\la_D) = c_n.
+\end{equation}
+More generally, if a random probability measure $\M$ on $[0,1]^2$ has first marginal $\la$ almost surely, then $a_n(\M) \ge c_n$ whether or not its law is a grapheur.
+With $N = n + 1$, $m = \lfloor N/2 \rfloor$, and $\ell = N - m$, we have the exact formula
+\begin{equation}\label{eq:cn}
+c_n = 2\binom{n-1}{m-1}\left(\frac{m}{N}\right)^m \left(\frac{\ell}{N}\right)^{\ell},
+\qquad
+c_n \sim \frac{1}{\sqrt{2\pi n}} \quad (n \to \infty),
+\end{equation}
+attained uniquely at $p = m/N$ and $p = \ell/N$ (which coincide when $n$ is odd).
+Furthermore, for every $n \ge 1$,
+\begin{equation}\label{eq:bounds}
+\frac{1}{2\sqrt{3n-2}} \le c_n \le \frac{1}{2\sqrt{n}},
+\end{equation}
+and consequently
+\[
+\frac{1}{2\sqrt{3n-2}} \le c_n \le R_n < \frac{48}{\sqrt{n}} \le \frac{174}{\sqrt{n}},
+\qquad R_n = \Theta(n^{-1/2}).
+\]
+\end{theorem}
+
+Intuitively, why can no $n$-edge graph approximate $\la^2$ or $\la_D$ faster than $n^{-1/2}$, regardless of how the edge weights, loops, or couplings are chosen?
+A graph $G \in \cG_n$ has at most $n$ nonzero entries and therefore at most $n$ positive row sums $r_i = \sum_j G_{ij}$ summing to $1$.
+On the deterministic vertical strip $[0, p] \times [0, 1]$, any target $\M$ with deterministic uniform first marginal assigns exact constant mass $p$ in every coupling.
+By contrast, the random measure $\M_G$ assigns mass $\sum_i r_i \mathbf{1}_{\{U_i \in [0,p]\}}$, a convex combination of at most $n$ independent $\mathrm{Bernoulli}(p)$ random variables.
+By symmetry and conditional Jensen's inequality, equal weights $r_i = 1/n$ minimize the mean absolute deviation from $p$, leaving an irreducible $\Bin(n,p)/n$ fluctuation of maximum height $c_n \sim (2\pi n)^{-1/2}$.
+Because $\la^2$ and $\la_D$ are fixed grapheurs independent of $n$, even a pointwise claim $a_n(\M) = o(n^{-1/2})$ for every fixed grapheur is false.
+
+\begin{example}\label{ex:smalln}
+The closed formula~\eqref{eq:cn} yields the exact initial values
+\[
+c_1 = \frac{1}{2}, \qquad c_2 = \frac{8}{27}, \qquad c_3 = \frac{1}{4}, \qquad c_4 = \frac{648}{3125}, \qquad c_5 = \frac{3}{16}.
+\]
+Notice that testing only the half-interval $p = 1/2$ does not always yield the exact value: at $n = 2$, $f_2(1/2) = 1/4 < 8/27 = f_2(1/3) = c_2$.
+\end{example}
+
+The classical binomial mean absolute deviation identity~\eqref{eq:collapse} used in Section~\ref{sec:constants} is due to De Moivre and appears in Berend and Kontorovich~\cite{BK2013} (equation~(1)); we include a short self-contained proof.
+The new contributions of this paper are the marginal obstruction (Proposition~\ref{prop:lower}), the exact $n$-edge approximation errors $a_n(\la^2) = a_n(\la_D) = c_n$, the unimodal exact maximization~\eqref{eq:cn} and finite bounds~\eqref{eq:bounds}, and the self-contained chaining bound $R_n < 48/\sqrt{n}$.
+
+The remainder of the paper is organized as follows.
+Section~\ref{sec:exact} proves the weighted-Bernoulli lower bound, Proposition~\ref{prop:lower}, and the matching constructions $L_n$ and $D_n$ establishing~\eqref{eq:exact}.
+Section~\ref{sec:constants} proves the exact formula~\eqref{eq:cn}, the maximizing parameters, and the finite bounds~\eqref{eq:bounds}.
+Section~\ref{sec:comp} illustrates the exact scaling and strip profiles and summarizes our exact-arithmetic computational checks.
+Section~\ref{sec:open} discusses sharp counterexamples to naive strengthenings and lists remaining open questions.
+Appendix~\ref{app:upper} proves the self-contained chaining bound $R_n < 48/\sqrt{n}$, and Appendix~\ref{app:symbols} lists the notation used throughout.
+
+\section{The marginal obstruction and attaining graphs}\label{sec:exact}
+
+We first verify that $\la^2$ and $\la_D$ are grapheurs: simultaneous measure-preserving relabelling of both coordinates preserves both measures, and a deterministic Dirac law cannot be written as a nontrivial convex combination of distinct probability laws, so both are extremal.
+We now prove that equal weights minimize the $L^1$ fluctuation of a convex combination of $n$ independent Bernoulli random variables.
+
+\begin{lemma}\label{lem:weights}
+Let $B_1, \dots, B_n$ be independent $\mathrm{Bernoulli}(p)$ random variables with $p \in [0,1]$.
+For any weights $a_1, \dots, a_n \ge 0$ satisfying $\sum_{i=1}^n a_i = 1$,
+\[
+\E\left|\sum_{i=1}^n a_i B_i - p\right| \ge f_n(p).
+\]
+\end{lemma}
+
+\begin{proof}
+Set $K = \sum_{i=1}^n B_i \sim \Bin(n, p)$.
+By exchangeability of $B_1, \dots, B_n$, conditional on $K$ we have $\E[B_i \mid K] = K / n$ for every $1 \le i \le n$.
+Applying conditional Jensen's inequality to the convex function $t \mapsto |t|$ gives
+\[
+\E\left[\left|\sum_{i=1}^n a_i B_i - p\right| \,\middle|\, K\right]
+\ge \left|\sum_{i=1}^n a_i \E[B_i \mid K] - p\right|
+= \left|\frac{K}{n} - p\right|.
+\]
+Taking expectations yields $\E|\sum_{i=1}^n a_i B_i - p| \ge \E|K/n - p| = f_n(p)$ for all $p \in [0,1]$, including $p \in \{0, 1\}$.
+\end{proof}
+
+\begin{proposition}[Deterministic marginal obstruction]\label{prop:lower}
+If a random probability measure $\M$ on $[0,1]^2$ has first marginal $\la$ almost surely, then every $G \in \cG_n$ satisfies $d(\M, \M_G) \ge c_n$.
+\end{proposition}
+
+\begin{proof}
+Let $G \in \cG_n$ and set the row sums $r_i = \sum_j G_{ij} \ge 0$, which satisfy $\sum_i r_i = 1$.
+Because each positive row contains at least one positive entry of $G$ and $e(G) \le n$, at most $n$ row sums are positive.
+For any $p \in [0,1]$, consider the deterministic strip $S \times [0,1]$ with $S = [0, p]$.
+The random measure $\M_G$ assigns mass
+\[
+\M_G(S \times [0,1]) = \sum_{i} r_i \mathbf{1}_{\{U_i \in [0,p]\}}.
+\]
+Discarding zero rows and padding the positive row sums with zeros up to length $n$ (attaching independent auxiliary $\mathrm{Bernoulli}(p)$ variables to the zero weights), $\M_G(S \times [0,1])$ has the exact distribution of $\sum_{i=1}^n a_i B_i$ in Lemma~\ref{lem:weights}.
+In any coupling $(\M', \M'_G)$ in~\eqref{eq:metric}, we have $\M'(S \times [0,1]) = \la(S) = p$ almost surely, so Lemma~\ref{lem:weights} gives
+\[
+\E\bigl|\M'(S \times [0,1]) - \M'_G(S \times [0,1])\bigr|
+= \E\bigl|\M_G(S \times [0,1]) - p\bigr|
+\ge f_n(p).
+\]
+Taking the supremum over all intervals $S, T$ (before the infimum over couplings) yields $\sup_{S,T} \E|\M'(S \times T) - \M'_G(S \times T)| \ge c_n$ for every coupling, and taking the infimum over couplings gives $d(\M, \M_G) \ge c_n$.
+\end{proof}
+
+We now show that two simple $n$-edge graphs achieve exact equality in Proposition~\ref{prop:lower} for $\la_D$ and $\la^2$.
+
+\begin{proof}[Proof of~\eqref{eq:exact}]
+Proposition~\ref{prop:lower} gives $a_n(\la_D) \ge c_n$ and $a_n(\la^2) \ge c_n$.
+For the matching upper bound on $\la_D$, let $L_n \in \cG_n$ be the graph on $n$ vertices with $n$ equal self-loops $(L_n)_{ii} = 1/n$ ($1 \le i \le n$) and all other entries zero.
+For any intervals $S, T \subseteq [0,1]$, put $p = \la(S \cap T)$.
+Then $\la_D(S \times T) = p$ deterministically and
+\[
+\M_{L_n}(S \times T) = \frac{1}{n} \sum_{i=1}^n \mathbf{1}_{\{U_i \in S \cap T\}} \sim \frac{\Bin(n, p)}{n},
+\]
+so $\E|\M_{L_n}(S \times T) - \la_D(S \times T)| = f_n(p) \le c_n$, with every $p \in [0,1]$ realized by $S = [0, p]$, $T = [0, 1]$.
+Because $\la_D$ is deterministic, every coupling with $\M_{L_n}$ produces the same expectation, giving $d(\la_D, \M_{L_n}) = c_n$.
+
+For $\la^2$, let $D_n \in \cG_n$ be the graph on $2n$ distinct vertices with $n$ disjoint directed edges $(D_n)_{2i-1, 2i} = 1/n$ ($1 \le i \le n$) and all other entries zero.
+The $n$ pairs $(U_{2i-1}, U_{2i})$ are independent and uniformly distributed on $[0,1]^2$.
+Hence for any intervals $S, T \subseteq [0,1]$, setting $p = \la(S)\la(T) = \la^2(S \times T)$, we again have $\M_{D_n}(S \times T) \sim \Bin(n, p)/n$, yielding $d(\la^2, \M_{D_n}) = c_n$.
+\end{proof}
+
+\begin{remark}[Alternative fourth-moment proof of the exponent]\label{rem:fourthmoment}
+Even without Lemma~\ref{lem:weights} or the exact maximization of $f_n$, the exponent $1/2$ follows directly at $p = 1/2$: writing $X = \sum_i r_i \varepsilon_i$ with independent Rademacher signs $\varepsilon_i = 2\mathbf{1}_{\{U_i \le 1/2\}} - 1$ and $v = \sum_i r_i^2 \ge 1/n$, we have $\E X^2 = v$ and $\E X^4 = 3v^2 - 2\sum_i r_i^4 \le 3v^2$.
+By H\"older's inequality, $v = \E(|X|^{2/3} |X|^{4/3}) \le (\E|X|)^{2/3} (\E X^4)^{1/3} \le (\E|X|)^{2/3} (3v^2)^{1/3}$, giving $\E|\sum r_i B_i - 1/2| = \frac{1}{2}\E|X| \ge \frac{1}{2}\sqrt{v/3} \ge 1/(2\sqrt{3n})$.
+\end{remark}
+
+\section{Exact evaluation and bounds for $c_n$}\label{sec:constants}
+
+We now evaluate $c_n = \max_{p \in [0,1]} f_n(p)$ in closed form, prove its asymptotics, and establish the finite bounds~\eqref{eq:bounds}.
+
+\begin{lemma}[De Moivre--Berend--Kontorovich identity~\cite{BK2013}]\label{lem:binomial}
+For every integer $n \ge 1$ and every $p \in (0, 1)$, letting $k = \lfloor np \rfloor$,
+\begin{equation}\label{eq:collapse}
+f_n(p) = 2\binom{n-1}{k} p^{k+1} (1 - p)^{n-k}.
+\end{equation}
+At the endpoints, $f_n(0) = f_n(1) = 0$.
+\end{lemma}
+
+\begin{proof}
+Let $K \sim \Bin(n, p)$ and $Y \sim \Bin(n-1, p)$ be realized on a common space with $K = Y + B$, where $B \sim \mathrm{Bernoulli}(p)$ is independent of $Y$.
+Since $\E[K - np] = 0$, the positive and negative parts have equal expectation, so
+\[
+f_n(p) = \frac{2}{n}\,\E\bigl[(K - np)\mathbf{1}_{\{K \ge k+1\}}\bigr]
+= \frac{2}{n}\,\E\bigl[K \mathbf{1}_{\{K \ge k+1\}}\bigr] - 2p\,\Pp(K \ge k+1)
+\]
+(if $np$ is an integer, the term $K = k$ contributes $0$).
+Using the binomial size-bias identity $\E[K \mathbf{1}_{\{K \ge k+1\}}] = np\,\Pp(Y \ge k)$ and the decomposition $\{K \ge k+1\} \subseteq \{Y \ge k\}$ with $\{Y \ge k\} \setminus \{K \ge k+1\} = \{Y = k,\, B = 0\}$, we obtain
+\[
+f_n(p) = 2p\bigl(\Pp(Y \ge k) - \Pp(K \ge k+1)\bigr)
+= 2p(1 - p)\,\Pp(Y = k)
+= 2\binom{n-1}{k} p^{k+1}(1 - p)^{n-k}. \qedhere
+\]
+\end{proof}
+
+\begin{proof}[Proof of~\eqref{eq:cn} and~\eqref{eq:bounds}]
+We first compute $c_n$ and its maximizers.
+On each subinterval $[k/n, (k+1)/n]$ ($0 \le k \le n-1$), the continuous function $f_n(p)$ agrees with the polynomial $2\binom{n-1}{k} p^{k+1}(1-p)^{n-k}$ (matching at the endpoints by continuity of $f_n$).
+On $(0,1)$, the logarithmic derivative $(k+1)/p - (n-k)/(1-p)$ vanishes uniquely at
+\[
+p_k = \frac{k+1}{n+1} \in \left[\frac{k}{n},\, \frac{k+1}{n}\right],
+\]
+where the polynomial increases on $[k/n, p_k]$ and decreases on $[p_k, (k+1)/n]$.
+Writing $N = n + 1$ and $m = k + 1 \in \{1, \dots, n\}$, the global maximum $c_n$ is therefore the largest of the $n$ local maxima
+\[
+v_m = 2\binom{n-1}{m-1}\left(\frac{m}{N}\right)^m \left(\frac{N-m}{N}\right)^{N-m} \qquad (1 \le m \le N - 1).
+\]
+For $n = 1$, there is a single value $v_1 = 1/2$ at $p = 1/2$, matching~\eqref{eq:cn}.
+For $n \ge 2$ and $1 \le m \le N - 2$, direct division using $\binom{n-1}{m}/\binom{n-1}{m-1} = (n-m)/m = (N-m-1)/m$ gives
+\[
+\frac{v_{m+1}}{v_m}
+= \frac{N-m-1}{m}\,\frac{(m+1)^{m+1}}{m^m}\,\frac{(N-m-1)^{N-m-1}}{(N-m)^{N-m}}
+= \frac{h(m)}{h(N - m - 1)},
+\qquad
+h(x) = \left(1 + \frac{1}{x}\right)^{x+1}.
+\]
+For every $x > 0$,
+\[
+\frac{d}{dx} \log h(x) = \log\!\left(1 + \frac{1}{x}\right) - \frac{1}{x} < 0,
+\]
+so $h$ is strictly decreasing on $(0, \infty)$.
+Hence $v_{m+1} > v_m$ if and only if $m < N - m - 1$, $v_{m+1} = v_m$ if and only if $m = (N-1)/2$, and $v_{m+1} < v_m$ otherwise.
+Thus $v_m$ attains its global maximum precisely at $m = \lfloor N/2 \rfloor$ and $m = \lceil N/2 \rceil$, giving~\eqref{eq:cn} and the maximizing parameters $p = m/N$ and $p = \ell/N$.
+
+For the asymptotic in~\eqref{eq:cn}, rewrite $c_n$ with $m = \lfloor N/2 \rfloor$ and $\ell = N - m$ as
+\[
+c_n = \frac{2m\ell}{N(N-1)}\,\binom{N}{m}\left(\frac{m}{N}\right)^m \left(\frac{\ell}{N}\right)^{\ell}.
+\]
+Since $m, \ell = N/2 + O(1)$, Stirling's formula yields $\binom{N}{m}(m/N)^m(\ell/N)^\ell \sim \sqrt{N/(2\pi m\ell)} \sim \sqrt{2/(\pi N)}$, while $2m\ell/(N(N-1)) \to 1/2$ and $N/n \to 1$.
+Therefore $\sqrt{n}\,c_n \to (2\pi)^{-1/2}$.
+
+Finally, we prove the finite bounds~\eqref{eq:bounds}.
+For the upper bound, Cauchy--Schwarz gives $f_n(p) \le \sqrt{\operatorname{Var}(\Bin(n,p)/n)} = \sqrt{p(1-p)/n} \le 1/(2\sqrt{n})$ for all $p \in [0,1]$, hence $c_n \le 1/(2\sqrt{n})$.
+For the lower bound, let $\varepsilon_1, \dots, \varepsilon_n$ be independent uniform signs in $\{-1, +1\}$ and put $X = \sum_{i=1}^n \varepsilon_i$.
+Then $\E X^2 = n$ and $\E X^4 = n + 3n(n-1) = 3n^2 - 2n$.
+By H\"older's inequality with exponents $(3/2, 3)$,
+\[
+n = \E X^2 = \E\bigl(|X|^{2/3} |X|^{4/3}\bigr) \le (\E|X|)^{2/3} (\E X^4)^{1/3},
+\]
+so $\E|X| \ge n^{3/2} / \sqrt{3n^2 - 2n} = n / \sqrt{3n - 2}$.
+Because $f_n(1/2) = \E|X| / (2n)$, we obtain $c_n \ge f_n(1/2) \ge 1/(2\sqrt{3n-2})$.
+Combining~\eqref{eq:exact}--\eqref{eq:bounds} with the upper bound $R_n < 48/\sqrt{n}$ proved in Appendix~\ref{app:upper} completes the proof of Theorem~\ref{thm:main}.
+\end{proof}
+
+\section{Computed profiles and exact-arithmetic checks}\label{sec:comp}
+
+Figures~\ref{fig:scaling}--\ref{fig:audit} display the exact finite constants, strip profiles, and computational verification suites accompanying this paper.
+No random sampling or curve fitting is used in Figures~\ref{fig:scaling} and~\ref{fig:marginal}: every plotted value up to $n = 128$ (Figure~\ref{fig:scaling}) and every strip profile (Figure~\ref{fig:marginal}) is evaluated in exact rational arithmetic before converting to plotting coordinates.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig1_binomial_edge_error_scaling.pdf}
+\caption{Exact best $n$-edge approximation error $a_n(\la^2) = a_n(\la_D) = c_n$ in the coupling metric~\eqref{eq:metric}.
+Panel~(a) plots $c_n$ from~\eqref{eq:cn} across $288$ integer budgets $1 \le n \le 10^5$ (solid curve), the proved finite band $[1/(2\sqrt{3n-2}),\, 1/(2\sqrt{n})]$ (shaded), and the proved asymptotic $(2\pi n)^{-1/2}$ (dashed).
+Panel~(b) shows the normalized product $\sqrt{n}\,c_n$ converging to $1/\sqrt{2\pi} \approx 0.398942$ with even--odd parity oscillations.}
+\label{fig:scaling}
+\end{figure}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig2_marginal_obstruction_profile.pdf}
+\caption{The deterministic uniform marginal obstruction on fixed vertical strips $[0,p] \times [0,1]$.
+Panel~(a) shows $f_n(p)$ evaluated in exact rational arithmetic for $n \in \{2, 8, 32\}$, with dots marking a global maximizer $p_* = \lfloor(n+1)/2\rfloor/(n+1)$.
+Panel~(b) compares four admissible row-weight vectors at budget $n = 8$: equal weights $(1/8)^8$, padded weights $(1/4)^4$, one heavy row $(1/2, 1/14, \dots, 1/14)$, and an outgoing star $(1, 0, \dots, 0)$, illustrating Lemma~\ref{lem:weights}.}
+\label{fig:marginal}
+\end{figure}
+
+Three standalone Python verification scripts (\texttt{explore.py}, \texttt{audit\_independent.py}, and \texttt{independent\_audit.py}) check the binomial identity~\eqref{eq:collapse}, cellwise polynomial maximization, simplex row-weight domination, small weighted graph supports (including loops and shared endpoints), rectangle empirical measures, weighted Rademacher moment bounds, minimax linear programs for $2 \le n \le 9$, and empirical rectangle covering counts.
+Figure~\ref{fig:audit} summarizes the exact test counts and numerical residuals (all below $10^{-12}$ for cellwise maximization and $10^{-8}$ for real-weight minimax LPs).
+All computations serve strictly as empirical checks supplementing the analytic proofs.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig3_verification_audit_summary.pdf}
+\caption{Summary of exact-arithmetic and numerical verification suites.
+Panel~(a) shows exact check counts across five test families for the primary and independent Python suites on a logarithmic scale (including $4{,}005$ weighted graphs, $7{,}355$ weight/parameter tests, and $360$ exact rectangle laws in the independent suite).
+Panel~(b) reports absolute numerical residuals relative to exact $c_n$ for direct-PMF cellwise maximization ($1 \le n \le 40$) and real-weight minimax linear programming ($2 \le n \le 9$).}
+\label{fig:audit}
+\end{figure}
+
+\FloatBarrier
+
+\section{Sharpness boundaries and open questions}\label{sec:open}
+
+Several natural strengthenings fail, clarifying the exact boundaries of Theorem~\ref{thm:main}.
+
+\medskip
+\noindent\emph{Nonuniform topologies and dependent labels.}
+First, equal edge weights do not guarantee small approximation error: an outgoing star with $n$ edges of weight $1/n$ leaving a single vertex $1$ has strip mass $\mathbf{1}_{\{U_1 \le p\}} \sim \mathrm{Bernoulli}(p)$, so its error against $\la^2$ is at least $f_1(1/2) = 1/2$ for every $n$.
+Second, independence of the vertex labels $U_i$ in $\M_G$ is essential: if one allowed correlated uniform labels such as $U$ and $(U + 1/2) \bmod 1$, their equally weighted empirical measure would assign mass exactly $1/2$ to $[0, 1/2] \times [0,1]$ almost surely, bypassing Lemma~\ref{lem:weights}.
+Third, a uniform lower bound of order $n^{-1/2}$ holds for $\la^2$ and $\la_D$, not for every grapheur: any fixed finite graph $G_0$ satisfies $a_n(\M_{G_0}) = 0$ once $n \ge e(G_0)$.
+
+\medskip
+\noindent\emph{Open questions.}
+Theorem~\ref{thm:main} and Appendix~\ref{app:upper} settle the optimal uniform exponent $R_n = \Theta(n^{-1/2})$, with
+\[
+\frac{1}{\sqrt{2\pi}} \le \liminf_{n\to\infty} \sqrt{n}\,R_n \le \limsup_{n\to\infty} \sqrt{n}\,R_n \le 48.
+\]
+Determining the exact leading constant $\lim_{n\to\infty} \sqrt{n}\,R_n$ (or even whether $R_n = c_n$ holds for all $n$) remains open.
+Likewise, for the stronger metric in which expectation sits outside the supremum over rectangles $S \times T$, Proposition~\ref{prop:lower} still forces a lower bound of at least $c_n$ (preventing any exponent better than $1/2$), while determining the exact best $n$-edge error of $\la^2$ and $\la_D$ in that stronger metric remains open.
+
+\section*{Acknowledgements and funding}
+This paper builds directly on the prior work of the human mathematicians cited in the references (in particular \cite{LC2026,LevinThesis2026,BK2013,Lovasz2012}), distinguishing what was previously known in the literature (the grapheur framework, the $O(n^{-1/2})$ upper-bound question, and the classical binomial mean absolute deviation identity) from the new contributions proved here (the deterministic marginal obstruction, the exact $n$-edge errors for $\la^2$ and $\la_D$, the closed form maximization of $c_n$, and the self-contained $48/\sqrt{n}$ chaining bound). Research, literature checks, and computational verification were carried out by multiple AI agents, including Anthropic Claude, OpenAI Codex, and Google Gemini, connected to Math Brain~\cite{MathBrainRepo,MathBrainPaper} and working inside the Brain Framework~\cite{BrainFramework}.
+
+This work was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation programme (grant agreement No.~101041711), by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, and by Heights Labs. It was also supported by Convex Nexus Capital, by the Israel Science Foundation (grant numbers 2258/19 and 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits programme (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital. Both entities are acknowledged in the funding statement above.
+
+\section*{Data and code availability}
+All Python verification scripts (\texttt{explore.py}, \texttt{audit\_independent.py}, \texttt{independent\_audit.py}, \texttt{make\_figures.py}), verification outputs, vector figures, and LaTeX source files are archived in the public repository \url{https://github.com/yspennstate/marginal-obstruction-finite-edge-approximation-grapheurs/tree/main} and in the companion Zenodo archive. No external datasets were generated or analysed.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This paper builds on the prior work of the human mathematicians cited in the references (including \cite{LC2026,LevinThesis2026,BK2013}), explicitly distinguishing existing literature results from the new contributions proved here. It was prepared during a multi-day, high-volume multi-agent research campaign (November--December 2026) under human oversight. The human author chose the problem, set the research agenda, guided the mathematical framing, and specified all research prompts, task specifications, and goals as author-directed instructions. Across the campaign, 2 coordinator sessions orchestrated 6 scoped worker sessions on this paper (within a parallel multi-machine campaign of over 100 agent sessions across 4 waves, including queued batch runs). These sessions spanned OpenAI Codex (model GPT-6.1), Anthropic Claude (Opus and Sonnet), and Google Gemini (Gemini 4 Neon and Gemini 3.1 Pro).
+
+Work was decomposed into scoped subproblem briefs executed in parallel waves and reconciled through structured handoffs and shared research memory notes. Roles were separated by model family: OpenAI Codex sessions handled literature checks, proof drafting, counterexample searches, exact-arithmetic Python scripts, minimax LP checks, and vector figure generation; fresh isolated OpenAI Codex and Google Gemini sessions performed 3 adversarial cold-referee passes (which also identified the covering-radius gap in the cited proof of Lemma~4.5 and produced the self-contained chaining argument in Appendix~\ref{app:upper}); and Anthropic Claude and Google Gemini sessions handled exposition revision, notation auditing, and LaTeX typesetting. Every AI output was treated as an untrusted candidate draft and accepted only after cross-checking. Cross-family disagreements were resolved by re-deriving contested steps from first principles, and failed proofs, dead-end branches, and refuted lemmas were discarded during review. Bibliographic citations and external theorem numbers were checked against primary sources (original journal PDFs and pinned arXiv versions), checking external theorem hypotheses verbatim to prevent fabricated or mismatched citations.
+
+Agents directly executed Python verification scripts combining exact rational arithmetic across over 11{,}000 weighted graph, simplex, and binomial cases (exact arithmetic, tolerance $0$, for $n \le 40$ and exact rational evaluations through $n \le 128$) with floating-point cellwise optimization (tolerance $2 \cdot 10^{-12}$) and minimax linear programming (tolerance $10^{-8}$), re-deriving load-bearing numbers from scratch on small and boundary cases. No formal proof assistant was used for the proofs in this paper. All numerical checks and figures serve strictly as numerical evidence and not as a proof. The LaTeX manuscript, figures, symbol table, and cross-references were compiled and checked for clean typesetting and layout, with all companion code preserved in the public archive above. Internal AI review does not constitute journal peer review or formal certification; every theorem is proved under its stated hypotheses, and open questions remain marked as open.
+
+The human author directed and authorized the final release of this paper, stands behind every mathematical claim, citation, and any remaining error, and assumes full and sole scholarly responsibility.
+
+\appendix
+
+\section{Self-contained chaining proof of the upper bound}\label{app:upper}
+
+To make Theorem~\ref{thm:main} completely self-contained and avoid the $L^1$-to-$L^2$ covering-radius issue in the proof of Lemma~4.5 of~\cite{LC2026} (where $\|\mathbf{1}_A - \mathbf{1}_B\|_2^2 = \mu(A \mathbin{\triangle} B)$ requires an $L^1$ radius $t^2$ for an $L^2$ radius $t$), we prove $R_n < 48/\sqrt{n}$ directly via empirical prefix covers and dyadic chaining.
+
+\begin{proposition}\label{prop:upper}
+For every integer $n \ge 1$ and every grapheur $\M$,
+\[
+a_n(\M) < \frac{48}{\sqrt{n}}.
+\]
+\end{proposition}
+
+\begin{proof}
+Fix any $n$ planar points $X_1, \dots, X_n \in [0,1]^2$ (ties permitted) with empirical measure $P_n = n^{-1}\sum_{i=1}^n \delta_{X_i}$.
+Along one coordinate, the indicator vectors of threshold prefixes $(-\infty, x]$ form a finite nested chain on $\{X_1, \dots, X_n\}$.
+Any $\eta$-separated subchain in empirical $L^1(P_n)$ distance has at most $1 + 1/\eta$ elements, because successive disjoint increments have total $P_n$-mass at most $1$; a maximal $\eta$-separated subchain is therefore an empirical $L^1$ $\eta$-cover of size at most $1 + 1/\eta$.
+Every axis-aligned rectangle $S \times T$ is determined by four threshold prefixes (two per coordinate).
+Approximating each prefix within empirical $L^1$ error $\eta = t^2 / 4$ gives a rectangle approximation whose symmetric difference is contained in the union of the four prefix differences, hence of empirical $L^1$ mass at most $t^2$ and empirical $L^2(P_n)$ norm at most $t$.
+Thus the class of rectangle indicators on $\{X_1, \dots, X_n\}$ admits an empirical $L^2(P_n)$ $t$-cover of size at most $(1 + 4/t^2)^4 \le (5/t^2)^4$ for all $0 < t \le 1$.
+
+Let $\mathcal{H}$ be the symmetric class formed by adjoining $0$ and the negatives of all rectangle indicators; its empirical $L^2(P_n)$ $t$-covering number is at most $2(5/t^2)^4$.
+Given independent Rademacher signs $\varepsilon_1, \dots, \varepsilon_n$, write $Z_f = n^{-1}\sum_{i=1}^n \varepsilon_i f(X_i)$.
+Conditional on $X_1, \dots, X_n$, $\cosh u \le e^{u^2/2}$ gives
+\[
+\E_{\varepsilon} e^{s(Z_f - Z_g)} \le \exp\!\left(\frac{s^2 \|f - g\|_{P_n, 2}^2}{2n}\right),
+\]
+so the expected maximum of $q$ centered variables with subgaussian scale $\sigma$ is at most $\sigma\sqrt{2\log q}$.
+Set $\delta_k = 2^{-k}$, $T_0 = \{0\}$, and let $T_k$ be a minimal empirical $L^2(P_n)$ $\delta_k$-cover of $\mathcal{H}$ for $k \ge 1$.
+With $A = \log 2 + 4\log 5$ and $B = 8\log 2$, we have $\log |T_k| \le A + Bk$ for all $k \ge 0$.
+Choosing $\pi_k(f) \in T_k$ within $\delta_k$ of $f$, every increment $\pi_k(f) - \pi_{k-1}(f)$ has empirical $L^2(P_n)$ norm at most $3\delta_k$ (including $k = 1$, since $\|f\|_{P_n, 2} \le 1$), and at most $|T_k||T_{k-1}|$ pairs occur.
+Because $\mathcal{H}$ restricts to finitely many functions on $\{X_1, \dots, X_n\}$, the telescoping series terminates exactly, giving
+\[
+\E_{\varepsilon} \sup_{f \in \mathcal{H}} Z_f
+\le \frac{3}{\sqrt{n}} \sum_{k=1}^{\infty} 2^{-k} \sqrt{2\bigl(2A + B(2k-1)\bigr)}.
+\]
+By standard Rademacher symmetrization (introducing a factor of $2$) and Jensen's inequality with $\sum_{k \ge 1} 2^{-k} = 1$ and $\sum_{k \ge 1} k 2^{-k} = 2$, every Borel probability measure $\mu$ on $[0,1]^2$ satisfies
+\begin{equation}\label{eq:aux-upper}
+\E \sup_{S, T} \bigl|P_n(S \times T) - \mu(S \times T)\bigr|
+\le \frac{6\sqrt{4A + 6B}}{\sqrt{n}}
+= \frac{6\sqrt{52\log 2 + 16\log 5}}{\sqrt{n}}
+< \frac{48}{\sqrt{n}},
+\end{equation}
+where the supremum over intervals has a measurable version by restricting to rational endpoints.
+
+Now let $\M$ be any grapheur.
+By the structural representation in~\cite{LC2026}, $\M$ is determined by deterministic weights on hub--hub atoms, outgoing and incoming hub strips, product dust, and diagonal dust, evaluated at independent uniform hub labels.
+Sample $n$ edges independently from $\M$ by first selecting each edge's component and any hub indices, and then generating fresh independent uniform diffuse coordinates (using one coordinate twice for a diagonal-dust edge).
+Almost surely, endpoint coincidences occur solely from hub reuse or diagonal-dust edges, so the resulting abstract directed weighted graph $G \in \cG_n$ (combining multiplicities of repeated sampled edges, with vertices ordered by discovery time) depends only on the discrete component/hub choices and is independent of all numerical vertex and hub coordinates.
+Conditional on $G$, the distinct vertices of $G$ carry independent $\mathrm{Uniform}[0,1]$ labels (so the empirical sample has law $\M_G$), and the conditional law $Q_G$ of $\M$ given the abstract pattern $G$ retains the same deterministic coefficients and independent uniform hub labels—hence $Q_G$ equals the unconditional law of $\M$.
+Averaging~\eqref{eq:aux-upper} over $\M$ and over the sampled graph $G$ yields $\E_G d(\M, \M_G) < 48/\sqrt{n}$.
+Consequently there exists a deterministic realization $G \in \cG_n$ with $d(\M, \M_G) < 48/\sqrt{n}$, proving $a_n(\M) < 48/\sqrt{n}$.
+\end{proof}
+
+\section{Table of symbols}\label{app:symbols}
+
+Table~\ref{tab:symbols} collects the notation used throughout the paper.
+
+\begin{table}[hbp]
+\centering
+\caption{Symbols used throughout the paper.}
+\label{tab:symbols}
+\small
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}p{0.24\linewidth}p{0.54\linewidth}p{0.16\linewidth}@{}}
+\toprule
+Symbol & Meaning & Where defined \\
+\midrule
+$G, G_{ij}, e(G)$ & Finite directed weighted graph (total weight $1$), entry weights, edge count & Section~\ref{sec:intro} \\
+$U_i, \M_G$ & Independent $\mathrm{Uniform}[0,1]$ vertex labels; associated random measure & Section~\ref{sec:intro} \\
+$\M, \Nlaw, d(\M,\Nlaw)$ & Laws of random probability measures on $[0,1]^2$ and coupling metric & Equation~\eqref{eq:metric} \\
+$\cG_n, a_n(\M), R_n$ & Graphs with $e(G) \le n$; best $n$-edge error; supremum over grapheurs & Section~\ref{sec:intro} \\
+$\la, \la^2, \la_D$ & Lebesgue, product Lebesgue, and diagonal Lebesgue probability measures & Section~\ref{sec:intro} \\
+$f_n(p), c_n$ & Binomial mean absolute deviation $\E|\Bin(n,p)/n - p|$ and its maximum & Section~\ref{sec:intro} \\
+$N, m, \ell$ & $N = n+1$, $m = \lfloor N/2 \rfloor$, $\ell = N - m$ & Theorem~\ref{thm:main} \\
+$B_i, a_i, K$ & Independent $\mathrm{Bernoulli}(p)$ variables, simplex weights, sum $K = \sum B_i$ & Lemma~\ref{lem:weights} \\
+$r_i, S, T$ & Row sums $\sum_j G_{ij}$ of $G$; intervals in $[0,1]$ & Proposition~\ref{prop:lower} \\
+$L_n, D_n$ & $n$ equal self-loops; $n$ equal disjoint directed edges on $2n$ vertices & Section~\ref{sec:exact} \\
+$k, Y, B, v_m, h(x)$ & $\lfloor np \rfloor$, $\Bin(n-1,p)$, $\mathrm{Bernoulli}(p)$, local maxima, $(1+1/x)^{x+1}$ & Section~\ref{sec:constants} \\
+$\varepsilon_i, X, v$ & Independent Rademacher signs, weighted sum, $\sum r_i^2$ & Remark~\ref{rem:fourthmoment} \\
+$P_n, \mathcal{H}, T_k, \delta_k$ & Empirical measure, symmetrized rectangle class, $\delta_k$-covers ($\delta_k = 2^{-k}$) & Appendix~\ref{app:upper} \\
+$\Pp, \E, \mathbf{1}, \mu, \eta, Z_f, A, B$ & Probability, expectation, indicator, Borel measure, prefix radius, Rademacher process, cover constants & Sections~\ref{sec:intro}--\ref{sec:constants}, Appendix~\ref{app:upper} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{thebibliography}{9}
+
+\bibitem{BK2013}
+D. Berend and A. Kontorovich,
+\emph{A sharp estimate of the binomial mean absolute deviation with applications},
+Statist. Probab. Lett. 83 (2013), no. 4, 1254--1259.
+
+\bibitem{LC2026}
+E. Levin and V. Chandrasekaran,
+\emph{Limits of weighted graphs via random quotients},
+arXiv:2512.23149v3, March 21, 2026.
+
+\bibitem{LevinThesis2026}
+E. Levin,
+\emph{Any-Dimensional Data Science: Learning, Optimization, and Sampling},
+Ph.D. thesis, California Institute of Technology, May 2026.
+
+\bibitem{Lovasz2012}
+L. Lov\'asz,
+\emph{Large Networks and Graph Limits},
+American Mathematical Society Colloquium Publications, vol. 60, Amer. Math. Soc., Providence, RI, 2012.
+
+\bibitem{MathBrainRepo}
+Y. Shmalo,
+\emph{Math Brain Public Repository},
+GitHub repository at commit 44fc2652c52c, \url{https://github.com/yspennstate/math-brain-public/tree/44fc2652c52c}, 2026.
+
+\bibitem{MathBrainPaper}
+Y. Shmalo,
+\emph{Math Brain},
+Zenodo, doi:10.5281/zenodo.24150837, \url{https://github.com/yspennstate/math-brain-public/tree/main/papers/math-brain-2026-10-24}, 2026.
+
+\bibitem{BrainFramework}
+Y. Shmalo,
+\emph{Brain Framework Public Repository},
+GitHub repository at commit adfee1819ee9, \url{https://github.com/yspennstate/brain-framework-public/tree/adfee1819ee9}, 2026.
+
+\end{thebibliography}
+
+\end{document}

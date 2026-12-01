@@ -1,0 +1,55 @@
+INDEPENDENT HOSTILE AUDIT OF primary / grapheur-rate
+No primary module imported or executed. RNG seed: 467201.
+Python 3.14.3; numpy 2.4.3; scipy 1.17.1
+Exact cell derivations: 325; boundary/interior evaluations: 975; all maxima and constants agree.
+Unequal-weight attacks: 1287 rational vectors; 7355 exact strip tests; no improvement.
+Real-weight minimax LP n=2: optimum=0.296296296296; c_n=0.296296296296; positive rows=2
+Real-weight minimax LP n=3: optimum=0.250000000000; c_n=0.250000000000; positive rows=3
+Real-weight minimax LP n=4: optimum=0.207360000000; c_n=0.207360000000; positive rows=4
+Real-weight minimax LP n=5: optimum=0.187500000000; c_n=0.187500000000; positive rows=5
+Real-weight minimax LP n=6: optimum=0.167860087451; c_n=0.167860087451; positive rows=6
+Real-weight minimax LP n=7: optimum=0.156250000000; c_n=0.156250000000; positive rows=7
+Real-weight minimax LP n=8: optimum=0.144545788336; c_n=0.144545788336; positive rows=8
+Real-weight minimax LP n=9: optimum=0.136718750000; c_n=0.136718750000; positive rows=9
+LP maximum absolute residual: 3.053e-16 (tolerance 1e-8).
+Fresh complete topology/weight enumeration: 4005 graphs; loops and common endpoints included; no strip counterexample.
+Exact rectangle laws: 360; 30 fresh four-edge graphs; smallest p*=2/5 strip error=0.207360000000 >= c_4=0.207360000000.
+Randomized-mixture minimax n=2: 7 candidate weight vectors; optimum=0.296296296296; no improvement.
+Randomized-mixture minimax n=3: 22 candidate weight vectors; optimum=0.250000000000; no improvement.
+Randomized-mixture minimax n=4: 57 candidate weight vectors; optimum=0.207360000000; no improvement.
+Randomized-mixture minimax n=5: 127 candidate weight vectors; optimum=0.187500000000; no improvement.
+Randomized-mixture minimax n=6: 253 candidate weight vectors; optimum=0.167860087451; no improvement.
+METRIC SUBSTITUTION ATTACKS (different quantities explicitly separated)
+n=2, p=1/3: scalar-law W1(delta_p, Bin/n)=8/27; scalar-law TV=1.
+n=2, p=1/2: scalar-law W1(delta_p, Bin/n)=1/4; scalar-law TV=1/2.
+n=5, p=1/2: scalar-law W1(delta_p, Bin/n)=3/16; scalar-law TV=1.
+n=7, p=2/5: scalar-law W1(delta_p, Bin/n)=11664/78125; scalar-law TV=1.
+Spatial TV between either diffuse target and any realized finite atomic graph measure is exactly 1 (sup_A convention).
+For one loop, sup_rectangle E|error|=1/2, while E sup_rectangle |error|=1: shrinking rectangles around the atom prove the latter.
+Expected spatial W1(lambda, iid n-point marginal), n=1: integral f_n=1/3; weak rectangle constant=1/2; deterministic midpoint quantizer W1=1/(4n)=1/4.
+Expected spatial W1(lambda, iid n-point marginal), n=2: integral f_n=11/48; weak rectangle constant=8/27; deterministic midpoint quantizer W1=1/(4n)=1/8.
+Expected spatial W1(lambda, iid n-point marginal), n=3: integral f_n=5/27; weak rectangle constant=1/4; deterministic midpoint quantizer W1=1/(4n)=1/12.
+Expected spatial W1(lambda, iid n-point marginal), n=4: integral f_n=245/1536; weak rectangle constant=648/3125; deterministic midpoint quantizer W1=1/(4n)=1/16.
+Expected spatial W1(lambda, iid n-point marginal), n=8: integral f_n=1407065/12582912; weak rectangle constant=56000000/387420489; deterministic midpoint quantizer W1=1/(4n)=1/32.
+STRONGEST CASE THAT MY VERDICT IS WRONG
+Allow label-adaptive weights or dependent uniform labels; those can defeat binomial fluctuations. Test the boundary of admissibility.
+Dependent randomly shifted loop-grid: 1219 exact integrations; d_weak=1/(2n), faster than c_n. It is NOT an admissible iid-label graph law.
+Exchangeability failure certified: n=2 dependent grid has half-interval mass always 1/2, but equal-measure alternating set has masses 0 or 1. A measure-preserving interval permutation exchanges these sets.
+Label-adaptive half balancing n=2: retained-label half error=1/4; after independent relabelling p* error=0.296296296296 >= c_n=0.296296296296.
+Label-adaptive half balancing n=3: retained-label half error=1/8; after independent relabelling p* error=0.250000000000 >= c_n=0.250000000000.
+Label-adaptive half balancing n=4: retained-label half error=1/16; after independent relabelling p* error=0.227520000000 >= c_n=0.207360000000.
+Label-adaptive half balancing n=5: retained-label half error=1/32; after independent relabelling p* error=0.207031250000 >= c_n=0.187500000000.
+Label-adaptive half balancing n=6: retained-label half error=1/64; after independent relabelling p* error=0.186788060854 >= c_n=0.167860087451.
+Label-adaptive half balancing n=7: retained-label half error=1/128; after independent relabelling p* error=0.171630859375 >= c_n=0.156250000000.
+Label-adaptive half balancing n=8: retained-label half error=1/256; after independent relabelling p* error=0.156667678849 >= c_n=0.144545788336.
+Conclusion of strongest-case test: faster apparent errors require changing the prescribed law. Adaptive graph selection followed by fresh iid labels remains obstructed.
+INDEPENDENT UNIFORM UPPER BOUND AND SOURCE ENTROPY AUDIT
+Empirical L2 rectangle-cover checks with ties: 16038; elementary chaining constant=47.165747736787 < 48 < 174. All-n proof is in REFEREE_primary.md.
+ASYMPTOTIC AND PRIOR-UPPER-CONSTANT ARITHMETIC
+n=31: sqrt(n)*c_n=0.402172002898; limit=0.398942280401
+n=100: sqrt(n)*c_n=0.399921134282; limit=0.398942280401
+n=1001: sqrt(n)*c_n=0.399041928762; limit=0.398942280401
+n=10000: sqrt(n)*c_n=0.398952252086; limit=0.398942280401
+n=100001: sqrt(n)*c_n=0.398943277695; limit=0.398942280401
+VC integral arithmetic: 48*integral=173.952003675005 < 174; quadrature error estimate=8.571e-11. This does not independently prove the cited empirical-process theorem.
+Source proof diagnostic: converting the Haussler L1 radius to L2 requires t^2; with the source's other constants unchanged its integral gives 195.866701469459, above 174. The independent <48 bound above verifies the cited conclusion without this step.

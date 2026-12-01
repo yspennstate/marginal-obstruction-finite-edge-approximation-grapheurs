@@ -1,0 +1,7 @@
+{
+  "all_checks_passed": true,
+  "exact_weighted_sign_distributions": 792,
+  "exact_adjacent_maximum_ratio_checks": 1225,
+  "method": "separate exact enumeration; no imports from explore.py",
+  "limitation": "finite computational audit, not an independent human review"
+}

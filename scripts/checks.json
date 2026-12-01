@@ -1,0 +1,157 @@
+{
+  "arithmetic": "exact rational except explicitly labeled numerical checks",
+  "versions": {
+    "python": "3.14.3",
+    "numpy": "2.4.3",
+    "scipy": "1.17.1",
+    "sympy": "1.14.0"
+  },
+  "coverage": {
+    "exact_binomial": "n=1..30; p=j/37, k/n, and m/(n+1), including endpoints",
+    "symbolic_derivatives": "every polynomial cell for n=1..8",
+    "simplex": "all denominator-5 weight vectors, n=1..6; seven p values",
+    "LP": "n=1..8; p=0.07, 1/3, 1/2, 0.81",
+    "graphs": "all supports of size 1..3 on three vertices, positive denominator-4 weights",
+    "rectangles": "loops and disjoint directed edges, n=1..3, six membership scenarios"
+  },
+  "numerical_tolerances": {
+    "global_maximum_absolute_error": 2e-12,
+    "LP_absolute_error": 2e-08,
+    "integral_difference_from_published_decimal": 1e-11,
+    "asymptotic_scaled_difference_at_n_100000": 2e-06
+  },
+  "exact_binomial_parameter_checks": 2040,
+  "symbolic_cell_derivatives": 36,
+  "numerical_global_maximum_n_range": [
+    1,
+    40
+  ],
+  "numerical_global_maximum_max_error": 1.1102230246251565e-16,
+  "exact_simplex_checks": 3234,
+  "continuous_weight_LPs": 32,
+  "continuous_weight_LP_max_error": 3.7470027081099033e-16,
+  "exact_weighted_graphs_checked": 369,
+  "exact_rectangle_outcome_checks": 36,
+  "counterexamples": {
+    "half_interval_need_not_maximize": {
+      "n": 2,
+      "half": "1/4",
+      "maximum": "8/27"
+    },
+    "equal_edge_star_error_at_half": "1/2 for four edges (and analytically for every n)",
+    "dependent_shifted_grid": "half-interval mass 1/2; not an iid-label graph"
+  },
+  "prior_bound_integral": 3.6240000765626146,
+  "prior_bound_integral_error_estimate": 8.571313575392686e-11,
+  "prior_bound_48_times_integral": 173.9520036750055,
+  "asymptotic_checks": [
+    {
+      "n": 10,
+      "sqrt_n_c_n": 0.4072288407621931
+    },
+    {
+      "n": 100,
+      "sqrt_n_c_n": 0.39992113428230147
+    },
+    {
+      "n": 1000,
+      "sqrt_n_c_n": 0.3990418291675787
+    },
+    {
+      "n": 10000,
+      "sqrt_n_c_n": 0.3989522520885676
+    },
+    {
+      "n": 100000,
+      "sqrt_n_c_n": 0.39894327761813636
+    }
+  ],
+  "asymptotic_limit": 0.3989422804014327,
+  "small_cases": [
+    {
+      "n": 1,
+      "p_star": "1/2",
+      "c_n_exact": "1/2",
+      "c_n_decimal": 0.5,
+      "sqrt_n_c_n": 0.5
+    },
+    {
+      "n": 2,
+      "p_star": "1/3",
+      "c_n_exact": "8/27",
+      "c_n_decimal": 0.2962962962962963,
+      "sqrt_n_c_n": 0.41902624070313926
+    },
+    {
+      "n": 3,
+      "p_star": "1/2",
+      "c_n_exact": "1/4",
+      "c_n_decimal": 0.25,
+      "sqrt_n_c_n": 0.4330127018922193
+    },
+    {
+      "n": 4,
+      "p_star": "2/5",
+      "c_n_exact": "648/3125",
+      "c_n_decimal": 0.20736,
+      "sqrt_n_c_n": 0.41472
+    },
+    {
+      "n": 5,
+      "p_star": "1/2",
+      "c_n_exact": "3/16",
+      "c_n_decimal": 0.1875,
+      "sqrt_n_c_n": 0.4192627457812106
+    },
+    {
+      "n": 6,
+      "p_star": "3/7",
+      "c_n_exact": "138240/823543",
+      "c_n_decimal": 0.1678600874514142,
+      "sqrt_n_c_n": 0.4111715624349263
+    },
+    {
+      "n": 7,
+      "p_star": "1/2",
+      "c_n_exact": "5/32",
+      "c_n_decimal": 0.15625,
+      "sqrt_n_c_n": 0.41339864235384227
+    },
+    {
+      "n": 8,
+      "p_star": "4/9",
+      "c_n_exact": "56000000/387420489",
+      "c_n_decimal": 0.14454578833593903,
+      "sqrt_n_c_n": 0.40883722849719145
+    },
+    {
+      "n": 9,
+      "p_star": "1/2",
+      "c_n_exact": "35/256",
+      "c_n_decimal": 0.13671875,
+      "sqrt_n_c_n": 0.41015625
+    },
+    {
+      "n": 10,
+      "p_star": "5/11",
+      "c_n_exact": "36741600000/285311670611",
+      "c_n_decimal": 0.1287770665718553,
+      "sqrt_n_c_n": 0.40722884076219423
+    },
+    {
+      "n": 11,
+      "p_star": "1/2",
+      "c_n_exact": "63/512",
+      "c_n_decimal": 0.123046875,
+      "sqrt_n_c_n": 0.4081003160007621
+    },
+    {
+      "n": 12,
+      "p_star": "6/13",
+      "c_n_exact": "35503057320192/302875106592253",
+      "c_n_decimal": 0.11722012323709441,
+      "sqrt_n_c_n": 0.40606241823226535
+    }
+  ],
+  "all_checks_passed": true
+}
