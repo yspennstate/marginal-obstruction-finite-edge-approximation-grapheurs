@@ -15,7 +15,7 @@ This paper settles the optimal uniform rate as $R_n = \Theta(n^{-1/2})$:
 
 ## Repository contents
 
-- `main.tex`, `main.pdf` — manuscript source and compiled PDF.
+- `main.tex`, [`main.pdf`](main.pdf) — manuscript source and compiled PDF.
 - `figures/` — vector PDF figures (`fig1_binomial_edge_error_scaling.pdf`, `fig2_marginal_obstruction_profile.pdf`, `fig3_verification_audit_summary.pdf`).
 - `scripts/` — exact-arithmetic verification scripts (`explore.py`, `audit_independent.py`, `independent_audit.py`), figure generator (`make_figures.py`), and saved execution outputs.
 - `SHA256SUMS`, `LICENSE` — integrity hashes and licenses (CC BY 4.0 for text/figures; MIT for scripts).
